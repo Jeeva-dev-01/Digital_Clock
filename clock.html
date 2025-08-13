@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./clock.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="wrapper">
+            <span id="hour">00</span>
+            <span>:</span>
+            <span id="minu">00</span>
+            <span>:</span>
+            <span id="sec">00</span>
+            <span id="time"></span>
+        </div>
+
+    </div>
+
+    <script>
+        let mrn = document.getElementById("time")
+        function displaytime() {
+
+            let todaytime = new Date()
+            console.log(todaytime)
+
+            let hh = todaytime.getHours()
+            let mm = todaytime.getMinutes()
+            let ss = todaytime.getSeconds()
+
+            if (hh > 12) {
+                hh = hh - 12
+                mrn.innerHTML = "PM"
+            }
+            else {
+                mrn.innerHTML = "AM"
+            }
+
+            document.getElementById("hour").innerHTML = hh
+            document.getElementById("minu").innerHTML = mm
+            document.getElementById("sec").innerHTML = ss
+        }
+        setInterval(displaytime, 500)
+
+
+    </script>
+</body>
+
+</html>
